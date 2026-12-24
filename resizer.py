@@ -10,8 +10,13 @@ SRC = ROOT / 'src'
 SIZE = 32
 SCALES = 1, 2, 3, 4
 
+THEMES = {
+    'HypnOS': 'assets',
+    'HypnOS-Dark': 'assets/dark',
+}
 
-def build(config, output):
+
+def build(config, assets, output):
     lines = []
     with TemporaryDirectory() as tmp:
         for scale in SCALES:
@@ -19,8 +24,11 @@ def build(config, output):
                 # progress is 36px but has to be labelled 32 to match the rest
                 _, x, y, path, *delay = line.split()
                 name = Path(path).name
+                source = assets / name
+                if not source.exists():
+                    source = SRC / path
 
-                image = Image.open(SRC / path).convert('RGBA')
+                image = Image.open(source).convert('RGBA')
                 image = image.resize(
                     (image.width * scale, image.height * scale),
                     Image.Resampling.NEAREST,
@@ -46,9 +54,12 @@ def build(config, output):
         )
 
 
-output = ROOT / 'cursor' / 'HypnOS' / 'cursors'
-output.mkdir(parents=True, exist_ok=True)
+for theme, assets in THEMES.items():
+    output = ROOT / 'cursor' / theme / 'cursors'
+    output.mkdir(parents=True, exist_ok=True)
 
-for config in SRC.glob('*.cursor'):
-    if config.stem != 'progress':  # static version of progress-anim
-        build(config, output / config.stem.removesuffix('-anim'))
+    for config in SRC.glob('*.cursor'):
+        if config.stem != 'progress':  # static version of progress-anim
+            build(config, SRC / assets, output / config.stem.removesuffix('-anim'))
+
+    print(f'Built {theme}')
