@@ -38,10 +38,21 @@
 
 # Usage
 
+## KDE Store
+
+The cursor is available on from [opendesktop.org](https://store.kde.org/p/2221199)
+
+On KDE Plasma, you can install it from System Settings with the `Get New...` button.
+To open the settings directly from a terminal, run:
+
+```bash
+kcmshell6 kcm_cursortheme
+```
+
 ## Manual Installation
 
 1. Download this repository ([link](https://github.com/Bergbok/HypnOS-Linux-Cursor/archive/refs/heads/main.zip))
-2. Extract the `HypnOS` folder from the `cursors` folder to either:
+2. Extract the contents of the `cursors` folder to either:
     - ~/.icons/
     - ~/.local/share/icons/
     - /usr/share/icons/
